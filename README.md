@@ -11,10 +11,12 @@ Written by Wilko, PA1WBU, together with Claude (Anthropic).
 **This project exists because of [ShadowStacker/Advantest-R3361A-EasyATE](https://github.com/ShadowStacker/Advantest-R3361A-EasyATE).**
 EasyATE is control software for the R3361A, written in Rust. Its author found out why these analysers are so slow over
 GPIB, and wrote "Turbo": a small program that runs inside the analyser, from RAM, and sends up to 16 sweeps a second
-instead of 4. He also documented all of it openly. The idea of a faster trace conversion and a tighter send loop
+instead of 4. All of it is openly documented. The idea of a faster trace conversion and a tighter send loop
 comes from there. This project puts a small part of that idea into the EPROMs, for firmware E20.
 
 If you have firmware F00 (March 1994), use EasyATE itself: it needs no new EPROMs, and it's faster still.
+
+## Results
 
 ![Live sweeps per second against the pause between reads, measured on an R3261B](docs/bench.png)
 
