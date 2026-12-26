@@ -67,12 +67,18 @@ parts of the code that matter with E20.
    `python fast_tba_patch.py chip2592.bin chip2593.bin`
 3. Burn them, and let the programmer verify them.
 4. Switch the analyser off, pull the mains plug and replace **both** chips. Go by the labels. On the author's board,
-   2592 is U100 and 2593 is U80, but other boards have other numbers. Mind pin 1.
+   2592 is U100 and 2593 is U80 (see the photo below), but other boards can have other numbers. Mind pin 1.
 5. Switch it on, and check:
    `python r3261_rom_check.py SIS-E20-2592_fastTBA.bin SIS-E20-2593_fastTBA.bin --time`
    It should say `SAME` and about 23 ms.
 
 To undo it, put the original chips back.
+
+![The four EPROMs on the board of an R3261B, with the two patched ones in place](docs/eproms.jpg)
+
+*The author's R3261B. The patched EPROMs are the ones with the handwritten labels: U80 (2593) and U100 (2592). U85 (2591)
+and U99 (2590) between them stay as they are. The two Xicor chips on the right are the calibration EEPROM: leave those
+alone.*
 
 > **Warning.** Use this at your own risk. Keep the original chips and a backup of the calibration EEPROM. That
 > EEPROM has no write protection, so any program that goes astray in the analyser could damage it.
