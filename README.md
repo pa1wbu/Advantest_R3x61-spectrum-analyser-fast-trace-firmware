@@ -49,7 +49,9 @@ For comparison: the author of EasyATE got 4.1 traces per second in full span fro
 * The contents of your own chips labelled **SIS-E20-2592** and **SIS-E20-2593**. They are not included here: the
   firmware is Advantest's. Read them with an EPROM programmer.
 * Two empty 27C010 EPROMs (128K x 8, 200 ns or faster)
-* Python 3.8 or newer. The GPIB scripts also need `pyvisa` and a GPIB adapter
+* Python 3.8 or newer. The patcher needs nothing else
+* For the GPIB scripts: `pyvisa` and a GPIB adapter. In principle, any adapter that PyVISA supports should work, as long
+  as it shows up as `GPIB0`. Tested with an Agilent (now Keysight) 82357B USB-GPIB adapter on Windows
 
 ## Which version do I have?
 
