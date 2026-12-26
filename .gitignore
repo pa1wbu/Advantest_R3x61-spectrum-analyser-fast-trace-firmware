@@ -1,0 +1,9 @@
+# EPROM images and EEPROM dumps: the firmware is Advantest's, the calibration is your analyser's own
+*.bin
+*.BIN
+*.rom
+*.hex
+# results of the scripts
+ramtest-*.png
+bench-*.png
+__pycache__/
