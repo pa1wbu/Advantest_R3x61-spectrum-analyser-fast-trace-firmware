@@ -35,7 +35,8 @@ For comparison: the author of EasyATE got 4.1 traces per second in full span fro
 
 * Runs in one R3261B (an R3261A changed to a B) since 26 December 2026. Tried on it, without problems: start-up,
   PRESET, CAL ALL, traces A and B, max hold, stopping a program in the middle of its reads, and answers with CR LF
-  and with LF + EOI. The calibration EEPROM was byte for byte the same afterwards (compared before CAL ALL).
+  and with LF + EOI.
+* The patch did not change the calibration EEPROM: it was byte for byte the same before and after.
 * The same code run from RAM gave traces that were byte for byte those of the original firmware.
 * **Not tried yet: long-term use.** It has run for one evening so far.
 * **Not tried yet on an R3361**, although it uses the same firmware.
