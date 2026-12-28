@@ -94,6 +94,11 @@ alone.*
 
 The GPIB address is 27 by default. `--an` changes it.
 
+![The live viewer, showing 700 MHz to 1 GHz with max hold](docs/live.png)
+
+*`r3261_live.py` on an R3261B: mobile networks between 700 MHz and 1 GHz. Yellow is the latest sweep, orange is the max
+hold on the PC (the M key). It also catches transmitters that send in short bursts, which a single sweep often misses.*
+
 ## How it works
 
 * **Conversion.** For each of the 701 points, the firmware divides by 8 with a general 32-bit division. The new code
