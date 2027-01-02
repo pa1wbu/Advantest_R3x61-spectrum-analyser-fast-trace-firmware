@@ -20,12 +20,13 @@ If you have firmware F00 (March 1994), use EasyATE itself: it needs no new EPROM
 
 ![Whole sweeps per second against the pause between reads, on the same R3361B before and after the patch](docs/before_after.png)
 
-Full span (0 to 3.6 GHz), 50 ms sweep, Keysight 82357B:
+50 ms sweep, Keysight 82357B, full span (0 to 3.6 GHz) unless it says otherwise:
 
 | | Original E20 | Patched |
 | --- | --- | --- |
 | R3361B: one trace read (`TBA?`, 1403 bytes) | 120 ms | 23 ms |
 | R3361B: whole sweeps per second (`r3261_live.py bench`) | 5.0 | 9.5 |
+| R3361B: the same in a span of 2 MHz, at 3.5 GHz | 3.8 | 6.5 |
 | R3261B: one trace read | 120.8 ms | 23.1 ms |
 | R3261B: whole sweeps per second (two runs) | not measured | 9.4 and 9.5 |
 | R3261B: the same with traces A and B both written | not measured | 5.7 |
@@ -33,8 +34,8 @@ Full span (0 to 3.6 GHz), 50 ms sweep, Keysight 82357B:
 So a trace read is five times as fast, and a live picture nearly twice: the analyser also needs time of its own for each
 sweep, and the patch doesn't change that.
 
-In narrow spans the analyser itself needs more time between two sweeps: 6.4 per second at a span of 1 MHz (30 MHz, 50 ms
-sweep). A read can then take up to 55 ms, because it has to wait if it comes while the analyser is busy with that.
+In narrow spans the analyser itself needs more time between two sweeps. A read that comes while it is busy with that has
+to wait, and can then take up to 75 ms. That costs nothing: pause and read together stay the same.
 
 For comparison: the author of EasyATE got 4.1 traces per second in full span from his R3361A with firmware F00.
 
