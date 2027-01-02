@@ -47,7 +47,7 @@ For comparison: the author of EasyATE got 4.1 traces per second in full span fro
   tried on that one.
 * On the R3261B, the patch did not change the calibration EEPROM: it was byte for byte the same before and after.
 * The same code run from RAM gave traces that were byte for byte those of the original firmware.
-* There is no long-term experience yet.
+* Longest test so far: the R3261B ran for about 5 hours with the live viewer reading traces, without any problem.
 * The patched code was compared with the original in a 68000 emulator in 1115 cases: all five reply endings,
   traces A and B, text answers, slow listeners and aborted reads. There was no difference.
 * **Only for firmware E20** (6 June 1994). The patcher refuses everything else.
