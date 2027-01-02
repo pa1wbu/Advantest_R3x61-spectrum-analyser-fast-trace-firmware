@@ -18,13 +18,20 @@ If you have firmware F00 (March 1994), use EasyATE itself: it needs no new EPROM
 
 ## Results
 
-![Live sweeps per second against the pause between reads, measured on an R3261B](docs/bench.png)
+![Whole sweeps per second against the pause between reads, on the same R3361B before and after the patch](docs/before_after.png)
 
-| R3261B, firmware E20, 0 to 3.6 GHz, 50 ms sweep, Keysight 82357B | Original | Patched |
+Full span (0 to 3.6 GHz), 50 ms sweep, Keysight 82357B:
+
+| | Original E20 | Patched |
 | --- | --- | --- |
-| One trace read (`TBA?`, 1403 bytes) | 120.8 ms | 23.1 ms |
-| Whole sweeps per second, one trace written (`r3261_live.py bench`, two runs) | not measured | 9.4 and 9.5 |
-| Whole sweeps per second, traces A and B both written | not measured | 5.7 |
+| R3361B: one trace read (`TBA?`, 1403 bytes) | 120 ms | 23 ms |
+| R3361B: whole sweeps per second (`r3261_live.py bench`) | 5.0 | 9.5 |
+| R3261B: one trace read | 120.8 ms | 23.1 ms |
+| R3261B: whole sweeps per second (two runs) | not measured | 9.4 and 9.5 |
+| R3261B: the same with traces A and B both written | not measured | 5.7 |
+
+So a trace read is five times as fast, and a live picture nearly twice: the analyser also needs time of its own for each
+sweep, and the patch doesn't change that.
 
 In narrow spans the analyser itself needs more time between two sweeps: 6.4 per second at a span of 1 MHz (30 MHz, 50 ms
 sweep). A read can then take up to 55 ms, because it has to wait if it comes while the analyser is busy with that.
@@ -36,10 +43,11 @@ For comparison: the author of EasyATE got 4.1 traces per second in full span fro
 * Runs in one R3261B (an R3261A changed to a B) since 26 December 2026. Tried on it, without problems: start-up,
   PRESET, CAL ALL, traces A and B, max hold, stopping a program in the middle of its reads, and answers with CR LF
   and with LF + EOI.
-* The patch did not change the calibration EEPROM: it was byte for byte the same before and after.
+* Runs in one R3361B (an R3361A changed to a B) since 2 January 2027. So far only start-up and reading trace A have been
+  tried on that one.
+* On the R3261B, the patch did not change the calibration EEPROM: it was byte for byte the same before and after.
 * The same code run from RAM gave traces that were byte for byte those of the original firmware.
-* **Not tried yet: long-term use.** It has run for one evening so far.
-* **Not tried yet on an R3361**, although it uses the same firmware.
+* There is no long-term experience yet.
 * The patched code was compared with the original in a 68000 emulator in 1115 cases: all five reply endings,
   traces A and B, text answers, slow listeners and aborted reads. There was no difference.
 * **Only for firmware E20** (6 June 1994). The patcher refuses everything else.
